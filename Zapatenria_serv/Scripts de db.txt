@@ -1,0 +1,53 @@
+-- Crear base de datos
+CREATE DATABASE zapateria;
+USE zapateria;
+
+-- Tabla de usuarios (login)
+CREATE TABLE usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    usuario VARCHAR(50) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    rol ENUM('admin','usuario') DEFAULT 'usuario'
+);
+
+-- Tabla de clientes
+CREATE TABLE clientes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    apellidos VARCHAR(150),
+    telefono VARCHAR(20)
+);
+
+-- Tabla de servicios (catálogo de reparaciones)
+CREATE TABLE servicios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    descripcion TEXT,
+    precio_base DECIMAL(10,2) NOT NULL
+);
+
+-- Tabla de tickets (órdenes de reparación)
+CREATE TABLE tickets (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    cliente_id INT NOT NULL,
+    servicio_id INT NOT NULL,
+    importe DECIMAL(10,2) NOT NULL,
+    anticipo DECIMAL(10,2) DEFAULT 0,
+    fecha_entrada DATETIME DEFAULT CURRENT_TIMESTAMP,
+    fecha_salida DATETIME,
+    estado ENUM('pendiente','en_proceso','listo','entregado') DEFAULT 'pendiente',
+    FOREIGN KEY (cliente_id) REFERENCES clientes(id),
+    FOREIGN KEY (servicio_id) REFERENCES servicios(id)
+);
+
+-- Tabla de pagos
+CREATE TABLE pagos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    ticket_id INT NOT NULL,
+    servicio_id INT NOT NULL,
+    monto DECIMAL(10,2) NOT NULL,
+    fecha_pago DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (ticket_id) REFERENCES tickets(id),
+    FOREIGN KEY (servicio_id) REFERENCES servicios(id)
+);

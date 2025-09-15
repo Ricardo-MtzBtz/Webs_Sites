@@ -1,0 +1,149 @@
+arquitectura del sistema 
+
+
+
+inicio una ventana principal
+
+
+registro de zapatos nuevos
+nombre del cliente 
+cuantos pares de zapatos necesita reparación
+que servicio de reparación necesita
+cuales es el costo de esa reparación 
+un segmento si se necesitan anotar detalles de la reparación 
+si deja anticipo o paga de contado el coste del servicio 
+
+
+entrega de zapatos
+nombre del cliente
+tipo de calzado
+tipo de servicio
+fecha en que los trajo 
+si debe el costo o ya esta pagado 
+
+
+
+revision de estatus del calzado 
+id de servicio
+estatus 
+
+
+(opcional no es tan necesario que se incorporen como principalmente)
+un gestor de inventario (ya que este puede ser asociado con el registro de zapatos para saber si hay el material principal para realizar la reparación del calzado), también para tener un control del material con el que se cuenta en ese momento
+un gestor de venta de material (en ocaciones se llega a presentar venta de material)
+un gestor de clientes, ya que, después de 15 días el proceso de resguardo cambia, ya que, después de 15 días el negocio se dezlinda si no recogen el calzado en tiempo y forma.
+un gestor de control de caja 
+
+
+
+1. Alcance general
+
+1.1. ¿El sistema será local en una sola computadora (tipo escritorio con base de datos local, ej. SQLite/MySQL en la misma PC) o necesitas que se pueda usar en varias máquinas en red (servidor/cliente)? Puede ser que ocupe en una computadora, talvez en dos, pero principalmente seria en una, aunque se pueda tener con problemas de ineficacia ya que, a veces llegan muchos clientes a la vez, pero por primero seria una computadora, ya después se podría escalar para que se ocupen dos computadoras interconectadas
+1.2. ¿Quieres que este primer prototipo sea 100% funcional con BD o primero lo hacemos con datos simulados en memoria y después integramos la base? podemos probar con algunos datos almacenados en el código, como los precios de los servicios o material, aunque lo correcto seria que se fuera directamente a la base de datos para automatizar de mejor manera la actualización de precios
+
+2. Registro de servicios (zapatos nuevos)
+
+2.1. ¿Qué servicios de reparación deben estar disponibles? de hecho son multiples servicios o incluso llegan a ser personalizados en algunas ocaciones, aunque siempre son los principales, cambio de suela, pintados (depende de que pintura y si la tenemos disponible), costura, arreglo de algunas bolsas, tapas de zapatos de hombre y mujer, costura de botas de trabajo (timberland, piletas, caribus, etc), tapas en botas vaquera, de charro, en fin multiples servicios que se podrían agregar uno por uno, o incluso crear nuevos, en el cual se podían establecer diferentes tipos de precios.
+
+2.2. ¿El costo se calculará automáticamente según el servicio o el usuario lo ingresará manualmente?El costo se dicen de memoria la mayor veces, el que atiende sabe mas o menos como calcular el costo del servicio, y en base a su criterio dice el costo, por ejemplo si en un tenis de costura de hombre tipo adidas, un precio base serian 100 pesos mexicanos, pero trae multiples pares del mismo tipo, solo que son el 23, 27 y 30, al de 23 de puede cobrar 90, el de 27 110 y ya el de 30 le puede cobrar 150, por poner un ejemplo.
+
+2.3. ¿Quieres que cada registro tenga un solo servicio por zapato o permitir múltiples servicios por zapato? por lo regular, la mayor parte de las veces son multiples pares de zapatos, en el cuales pueden ser totalmente diferentes, unos queran costura, otros cambios de suela, pintados, etc. y algunos simplemente llevan un par de zapatos a reparar, quiero que sea de la manera mas optima y sin generar problemas para el personal
+
+2.4. ¿El ID de servicio se debe generar automáticamente (ej. consecutivo: SVC-001, SVC-002)? puede que si sea asi, para tener un mejor control logístico
+
+3. Entrega de zapatos
+
+3.1. ¿El cliente debe presentar un comprobante/ticket con el ID de servicio, o se buscará por nombre?actualmente se busca por nombre, tipo de calzado, que servicio se le iba a hacer y cuando los trajo. pero queremos que sea mediante un ticket para ya no presentar problemas conque yo deje a este nombre y resulta que lo deje con otro o que simplemente se le olviden que son, ya que, al manejar mucha gente se olvidan que nos trajo quien y cuando y ese rollo.
+
+3.2. ¿Deseas que se guarde la fecha de entrega real cuando el cliente recoge sus zapatos?
+si, también de cuando los ingreso y fecha limite
+
+4. Estatus del calzado
+
+4.1. Los estatus que manejaríamos serían: En proceso, Listo para entrega, Entregado. ¿Quieres añadir alguno más (ej. “Pendiente de material”, “Cancelado”)? de hecho estaría bien, ya que, aveces si presentamos ese problema
+
+5. Pagos
+
+5.1. ¿Quieres manejar solo dos opciones: anticipo y pagado total, o también incluir abonos parciales? actualmente manejamos el que puede dejar un anticipo o pagarlos, inicamente
+5.2. ¿El sistema debe llevar control del dinero en caja en tiempo real? si pero no para cualquier usuario, solo para el dueño del negocio, se puede generar un corte de caja al final de la jornada del dia.
+
+6. Clientes
+
+6.1. ¿Quieres guardar solo nombre del cliente o también datos de contacto (teléfono, dirección)?por lo rgular solo con su nombre estamos bien, nombre y apellido ya puede que sea el paterno o materno, aveces solo dejan un apellido o incluso los dos. 
+
+6.2. ¿Necesitas alertas automáticas para los zapatos que pasan de 15 días sin recoger? (ej. lista en rojo en la pantalla). por favor, para tener un control
+
+7. Inventario y ventas de material (opcionales)
+
+7.1. ¿El inventario debe descontarse automáticamente cuando se registra un servicio (ej. si cambio de suela → resta 1 suela)? de preferencia si
+7.2. ¿Quieres poder registrar ventas directas de material aunque no estén ligadas a un servicio de reparación? si, pero siempre y cuando priorizando que haya material para las reparaciones pendientes o ya registradas.
+
+8. Caja
+
+8.1. ¿Quieres que el sistema genere un corte diario/semanal de caja automáticamente? puede que sea un corte al dia, como también un corto semanal
+8.2. ¿Deseas manejar egresos (ej. compras de material, gastos)? si
+
+9. Interfaz
+
+9.1. ¿Quieres que el sistema sea Java Swing (escritorio en NetBeans) como habíamos hablado, o prefieres considerar una app web (Flask/Django) que se pueda usar desde cualquier dispositivo en la red local? de preferencia seria una aplicaciones de java swing pero si se ve que es mas conveniente una web en red local, s epuede cambiar sin problema, solo conque sea eficaz y optimo para agilizar el proceso
+9.2. ¿Necesitas reportes/imprimir tickets (ej. comprobante al cliente)? de preferencia si, tanto para el cliente como nosotros para colocarlo al calzado que nos dejo para que sea su identificador físico, ya que, actualmente se escribe con lapicero en su suela los datos del cliente, que servicio, anticipo y cuando resta o si dejo pagado
+
+10. Seguridad
+
+10.1. ¿Habrá usuarios con roles (ej. administrador y empleado) o solo un acceso general al sistema? si actualmente, hay 4 personal, el dueño del negocio, se esposa que es como segunda al mando y dos chalanes, que todos pueden registrar el ingreso de los servicios y que solo el dueño pueda ver el corte de caja y eso
+10.2. ¿Quieres que se guarde un historial de cambios (ej. quién entregó, quién registró el servicio)? por favor si
+
+
+
+
+Sobre la infraestructura y escalabilidad
+
+¿Cuántas computadoras o usuarios distintos accederán al sistema? puede que sea, una o varias, incluso dos en caso de saturación de presencia de clientes, una que este especializada para el ingreso del calzado y otra para la entrega en el area de trabajos realizados para la entrega, incluso llegando a ser operadas por distintos usuarios
+
+¿Habrá necesidad de trabajar en paralelo (varios usuarios al mismo tiempo)? puede que si, cuando se presenten multiples clientes
+
+
+¿Dónde se guardará la base de datos? puede que en un servidor, pensaba en comprar una placa de rasberry pi o incluso en una computadora que sirva como servidor, aparte de las que se ocuopara en el servicio a clientes 
+
+¿Quieres que esté en la misma PC que corre el sistema o en un servidor central dentro de la red local? creo que ya la respondi en la pregunta anterior pero si tienes mas preguntas comentalas
+
+🔹 Sobre los usuarios y roles
+
+¿Cuántos roles planeas tener? (ejemplo: Administrador, Usuario/Cajero) admin, sub-admin, users, entregador, recepcionista por unos ejemplos
+
+Qué permisos específicos debe tener cada rol? (ejemplo: administrador puede borrar registros, usuario solo registrar y consultar). admin control total del programa, usuario normales, registro y entrega de calzados
+
+🔹 Sobre las funciones del sistema
+
+Sobre el registro de reparaciones:
+
+¿Se requiere asignar un folio automático a cada orden de servicio? si
+
+¿Debe poder registrar varios servicios en un mismo calzado? (ej. cambio de suela y limpieza, en un mismo ticket). en algunos caso un mismo par de calzado llegan a requerir 2 a mas servicios, sin contar los pares extras que traen
+
+¿Se manejará catálogo de servicios y precios predefinidos o se escriben libres en cada orden? pensaba en precios preestablecidos y que varíen ya sea por el numero de calzado o que se actualizen de forma automática a nivel de base de datos
+
+Sobre pagos:
+
+¿Se manejará control de anticipos y saldos pendientes? anticipos o pagos completos
+
+¿Debe generar comprobante/ticket de entrega al cliente? (impresión en térmica o PDF). en algo que llege a perdurar porque aveces tardan en regresar y que la información sea legible
+
+Sobre clientes:
+
+¿Se guardará un historial de clientes (nombre, teléfono, trabajos anteriores)? actualmente no, pero si se puede implementar
+
+¿O basta con registrar solo nombre en cada orden? solo con el nombre en cada que se presenta, aunque ahora que lo pienso, una vez llego un cliente que presento multiples pares de calzado y con ello también dejo diferentes nombres aunque eso se puede arreglar con un registro individual xd
+
+Sobre consultas y reportes:
+
+¿Quieres reportes de ingresos por fecha, por servicio, por cliente?por servicio de preferencia / orden de trabajo
+
+¿Reportes de trabajos pendientes por entregar? no como reporte pero que si den como una ventana en lo que digan cuales son los trabajos pendientes por hacer32
+
+🔹 Aspectos técnicos
+
+¿Qué prefieres para la base de datos? (Ej: SQLite si es local sencillo, MySQL/MariaDB si quieres crecer en red). uno que se pueda manejar sin que se ponga en riesgo la información ya almacenada en la base de datos y que se pueda resguardar mas sencillamente ppara una copia de seguridad
+¿Con qué lenguaje/tecnología te sientes más cómodo para desarrollarlo y darle mantenimiento después? (Java, Python, PHP, etc.). actualmente soy totalmente javero, aunque le entiendo al php y html y la progrmacion móvil maomeno al igual que la web
+
+¿Necesitas que tenga copias de seguridad automáticas? si

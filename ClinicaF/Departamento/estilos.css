@@ -1,0 +1,56 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f8ff; /* Azul cielo claro */
+}
+
+#main-content {
+    margin-left: 220px; /* Ancho del sidebar + espacio extra */
+    padding: 20px;
+}
+
+.nav-link {
+    color: #333;
+    display: block;
+    padding: 10px 15px;
+}
+
+.nav-link:hover {
+    background-color: #76c7c0; /* Verde esmeralda oscuro */
+    color: #fff;
+}
+
+.card {
+    margin-bottom: 20px;
+    border-color: #98ff98; /* Verde esmeralda claro */
+}
+
+.card-body {
+    background-color: #f0f8ff; /* Azul cielo claro */
+}
+
+.btn-custom {
+    background-color: #76c7c0; /* Verde esmeralda oscuro */
+    color: #fff;
+}
+
+.btn-custom:hover {
+    background-color: #64b1ad; /* Verde esmeralda más oscuro */
+    color: #fff;
+}
+
+.text-custom {
+    color: #76c7c0; /* Verde esmeralda oscuro */
+}
+
+.card-img-top {
+    width: 100%;
+    height: auto;
+}
+
+header {
+    background-color: #76c7c0; /* Verde esmeralda oscuro */
+    color: #fff;
+    padding: 10px 0;
+    width: 100%;
+    text-align: center;
+}
